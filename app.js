@@ -56,9 +56,10 @@ const CASES = {
     liveUrl:'https://cfnkurties.in', liveLabel:'Visit the store', art:'store', image:'images/store.jpg',
     story:[
       'cfnkurties.in is a real storefront, not a mockup. The whole visual layer was rebuilt in React and Tailwind, with hosting moved to Oracle Cloud and the delivery path hardened: an Apache proxy in front, UFW locked down, and payloads trimmed for slower mobile connections.',
-      'The old setup’s weak point was hosting. The rebuild gave the store a lighter mobile front end and a server I controlled end to end — the UI became more consistent, pages became easier to change, and the proxy and firewall were mine to manage.'
+      'The old setup’s weak point was hosting. The rebuild gave the store a lighter mobile front end and a server I controlled end to end — the UI became more consistent, pages became easier to change, and the proxy and firewall were mine to manage.',
+      'Measured on 18 December 2026 with curl, uncompressed transfer sizes: the homepage HTML is 62,327 bytes, but a single load pulls 18 same-origin assets totalling 7,001,043 bytes (6.8 MB) — and 6,094,593 bytes of that (5.8 MB) is three product JPEGs. The markup is lean; the images are where the next round of trimming has to land.'
     ],
-    highlights:['Production storefront, live','React + Tailwind rebuild','Oracle Cloud + Cloudflare','Apache reverse proxy','UFW hardening','Mobile payload optimisation'],
+    highlights:['Production storefront, live','React + Tailwind rebuild','Oracle Cloud + Cloudflare','Apache reverse proxy','UFW hardening','Mobile payload optimisation','Measured 18 Dec 2026: 62 KB HTML, 6.8 MB assets'],
     stack:['React','Tailwind CSS','Oracle Cloud','Cloudflare','Apache','UFW','Linux']
   },
   'mitticloud': {
@@ -1308,8 +1309,14 @@ function eventPhrase(ev){
 function updateLiveLine(list){
   const el = $('#liveLine'); if (!el) return;
   if (latestEv){
-    const lead = latestEvSource === 'snapshot' ? 'Saved copy' : 'Latest on GitHub';
-    el.textContent = `${lead}: ${eventPhrase(latestEv)} · ${ago(latestEv.at)}`;
+    if (latestEvSource === 'snapshot'){
+      /* Not live: say so plainly, and date the snapshot instead of letting
+         "2 months ago" read like current activity. */
+      const d = fmtDate(latestEv.at);
+      el.textContent = `Snapshot (${d ? `saved ${d}` : 'saved earlier'}): ${eventPhrase(latestEv)} — waiting for GitHub`;
+      return;
+    }
+    el.textContent = `Latest on GitHub: ${eventPhrase(latestEv)} · ${ago(latestEv.at)}`;
     return;
   }
   const repos = list || (current ? visibleRepos(current.repos) : []);

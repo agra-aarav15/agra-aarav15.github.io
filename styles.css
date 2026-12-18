@@ -651,6 +651,16 @@ a.case__all:hover{color:var(--fg)}
   :root[data-theme="light"] .modal__panel.glass{background:#fff}
 }
 
+/* Activity rows wrap to two lines on phones instead of cutting repo names short */
+@media (max-width:640px){
+  .gx__row{display:grid;grid-template-columns:7px minmax(0,1fr) auto;grid-template-rows:auto auto;
+    column-gap:10px;row-gap:1px;align-items:baseline}
+  .gx__row i{grid-column:1;grid-row:1/3;align-self:center}
+  .gx__row a{grid-column:2;grid-row:1;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .gx__row em{grid-column:2;grid-row:2;white-space:normal;overflow:visible;text-overflow:clip}
+  .gx__row time{grid-column:3;grid-row:1/3;align-self:center;margin-left:0;padding-left:0}
+}
+
 /* =====================================================================
    REDUCED MOTION
    ===================================================================== */
