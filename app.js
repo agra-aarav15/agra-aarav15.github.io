@@ -83,10 +83,11 @@ const CASES = {
     ],
     highlights:['Story-first segmentation, then drafting','Independent LLM judge with pass / fail verdicts','Traceable clip scores from real ratings','Laughter detection and energy-aware cuts','Animated captions and 9:16 blur-pad framing','One-click Windows release with bundled ffmpeg','Phone remote + MCP plugin for agent-driven editing'],
     stack:['Python','LLM tooling','FFmpeg','MCP','YouTube API'],
-    release:{ tag:'v4.2.0', name:'ClipBlitz Studio 4.2.0', published:'2026-10-02T10:04:45Z', assets:[
-      { name:'ClipBlitzStudio-4.2.0-windows.zip', size:150177042, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v4.2.0/ClipBlitzStudio-4.2.0-windows.zip' },
-      { name:'ClipBlitzStudio.apk', size:34680, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v4.2.0/ClipBlitzStudio.apk' },
-      { name:'checksums.txt', size:186, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v4.2.0/checksums.txt' }
+    release:{ tag:'v5.7.3', name:'ClipBlitz Studio 5.7.3', published:'2026-11-18T17:22:09Z', assets:[
+      { name:'ClipBlitzStudio-5.7.3-windows.zip', size:255515156, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio-5.7.3-windows.zip' },
+      { name:'ClipBlitzStudio-5.7.3-setup.exe', size:183480172, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio-5.7.3-setup.exe' },
+      { name:'ClipBlitzStudio.apk', size:34680, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio.apk' },
+      { name:'checksums.txt', size:284, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/checksums.txt' }
     ]}
   },
   'myraa': {
@@ -1358,7 +1359,7 @@ function paletteItems(){
     ['Instagram', 'agrawalaarav_1', 'https://www.instagram.com/agrawalaarav_1/'],
     ['X', 'aarav_4261', 'https://x.com/aarav_4261'],
     ['cfnkurties.in', 'A storefront rebuild', 'https://cfnkurties.in'],
-    ['ClipBlitz studio', 'Download v4.2.0 for Windows', 'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/latest'],
+    ['ClipBlitz studio', 'Download v5.7.3 for Windows', 'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/latest'],
     ['MittiCloud APK', 'Install the latest Android build', 'https://github.com/agra-aarav15/mitticloud/releases/latest'],
     ['AeroLink firmware', 'Flash packages for every board', 'https://github.com/agra-aarav15/Aerolink/releases/latest'],
     ['MYRAA builds', 'Windows installer, portable and Android', 'https://github.com/agra-aarav15/MYRAA/releases/latest']

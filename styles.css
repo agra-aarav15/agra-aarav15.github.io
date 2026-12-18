@@ -643,6 +643,12 @@ a.case__all:hover{color:var(--fg)}
   .live__txt span{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
 }
 
+/* Case-study drawer stays opaque on phones so page text cannot show through */
+@media (max-width:640px){
+  .modal__panel.glass{background:#000}
+  :root[data-theme="light"] .modal__panel.glass{background:#fff}
+}
+
 /* =====================================================================
    REDUCED MOTION
    ===================================================================== */
