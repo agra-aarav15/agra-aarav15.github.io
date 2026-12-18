@@ -158,6 +158,10 @@ main{position:relative;z-index:1}
 .i-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
 :root[data-theme="light"] .i-sun{opacity:0;transform:rotate(90deg) scale(.4)}
 :root[data-theme="light"] .i-moon{opacity:1;transform:none}
+/* Theme switch: circular reveal on the new snapshot only. Keep the old snapshot still so no disc lingers. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
 .nav__burger{display:none}
 .nav__burger i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .55s var(--ease)}
 .nav__burger i:nth-child(1){top:16px}

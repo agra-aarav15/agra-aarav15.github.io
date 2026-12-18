@@ -51,15 +51,14 @@ const FALLBACK_EVENTS = [
    ===================================================================== */
 const CASES = {
   'cfnkurties': {
-    id:'cfnkurties', title:'cfnkurties.in', tagline:'A storefront rebuild — currently offline.', year:'2025',
+    id:'cfnkurties', title:'cfnkurties.in', tagline:'A storefront rebuild.', year:'2025',
     categories:['Web','Product'], license:null, repo:null, noDownload:true,
     liveUrl:'https://cfnkurties.in', liveLabel:'Visit the store', art:'store', image:'images/store.jpg',
     story:[
       'cfnkurties.in is a real storefront, not a mockup. The whole visual layer was rebuilt in React and Tailwind, with hosting moved to Oracle Cloud and the delivery path hardened: an Apache proxy in front, UFW locked down, and payloads trimmed for slower mobile connections.',
-      'The old setup’s weak point was hosting. The rebuild gave the store a lighter mobile front end and a server I controlled end to end — the UI became more consistent, pages became easier to change, and the proxy and firewall were mine to manage.',
-      'It is currently offline. Oracle changed its free-tier limits and locked the VM, so the store is waiting for a new machine. The link stays here for when it is back.'
+      'The old setup’s weak point was hosting. The rebuild gave the store a lighter mobile front end and a server I controlled end to end — the UI became more consistent, pages became easier to change, and the proxy and firewall were mine to manage.'
     ],
-    highlights:['Production storefront, currently offline','React + Tailwind rebuild','Oracle Cloud + Cloudflare','Apache reverse proxy','UFW hardening','Mobile payload optimisation'],
+    highlights:['Production storefront, live','React + Tailwind rebuild','Oracle Cloud + Cloudflare','Apache reverse proxy','UFW hardening','Mobile payload optimisation'],
     stack:['React','Tailwind CSS','Oracle Cloud','Cloudflare','Apache','UFW','Linux']
   },
   'mitticloud': {
@@ -1358,7 +1357,7 @@ function paletteItems(){
     ['LinkedIn', 'aarav-agrawal-86a3553bb', 'https://www.linkedin.com/in/aarav-agrawal-86a3553bb/'],
     ['Instagram', 'agrawalaarav_1', 'https://www.instagram.com/agrawalaarav_1/'],
     ['X', 'aarav_4261', 'https://x.com/aarav_4261'],
-    ['cfnkurties.in', 'A storefront rebuild — currently offline', 'https://cfnkurties.in'],
+    ['cfnkurties.in', 'A storefront rebuild', 'https://cfnkurties.in'],
     ['ClipBlitz studio', 'Download v4.2.0 for Windows', 'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/latest'],
     ['MittiCloud APK', 'Install the latest Android build', 'https://github.com/agra-aarav15/mitticloud/releases/latest'],
     ['AeroLink firmware', 'Flash packages for every board', 'https://github.com/agra-aarav15/Aerolink/releases/latest'],
