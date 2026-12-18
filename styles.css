@@ -352,6 +352,8 @@ html.no-hover .repo:hover .repo__go{transform:none;background-color:transparent;
 .contact__title .line{display:block;white-space:nowrap;padding-bottom:.05em}
 .contact__row{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,6vw,64px)}
 .contact__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.contact__note{margin-top:14px;font-size:.92rem;color:var(--fg-2)}
+.contact__note a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 28px;margin-top:clamp(72px,12vw,150px);padding:28px 0 max(28px,env(safe-area-inset-bottom));color:var(--fg-2);font-size:.9rem;box-shadow:0 -1px 0 var(--line)}
 .foot a{color:var(--fg)}
 
