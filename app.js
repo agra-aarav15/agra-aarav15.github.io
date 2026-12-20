@@ -32,18 +32,19 @@ const SNAPSHOT = [
   { name:'mittigrid', lang:'JavaScript', stars:0, forks:0, desc:'Every device you own, one brain — pool the CPUs of all devices on your LAN / Tailscale into one grid. Proof of concept. AGPL-3.0' },
   { name:'leadpilot-whatsapp-ai', lang:'JavaScript', stars:0, forks:0, desc:'WhatsApp AI sales rep — answers leads in seconds, scores them 0-100, escalates hot leads. Cloud API, QR mode, n8n workflow pack and a drag and drop CRM.' },
   { name:'leadforge-ox', lang:'TypeScript', stars:0, forks:0, desc:'LeadForge ox-alpha build — AI lead radar (Maps / Search / Crawl), multi-channel outreach and the DealLock closer CRM.' },
-  { name:'mittimotion', lang:'JavaScript', stars:0, forks:0, desc:'Free AI video editor in your browser — Filmora-style timeline where Gemini edits YOUR video from a prompt. Zero servers.' },
+  { name:'mittimotion', lang:'TypeScript', stars:0, forks:0, desc:'Free, local-first motion-graphics video editor for Windows, Linux and Android. Multi-track timeline, media referenced in place, nothing uploaded. AGPL-3.0-or-later' },
+  { name:'unibot', lang:'JavaScript', stars:0, forks:0, desc:'Local-first AI worker that researches a niche, builds a sellable PDF/ZIP product, and writes the storefront listing on a schedule. No account, no server.' },
   { name:'agra-aarav15.github.io', lang:'HTML', stars:0, forks:0, desc:'The original portfolio — store and firmware projects, pulled together on GitHub Pages. The first home of this site.', homepage:'https://agra-aarav15.github.io' }
 ].map(r => ({ ...r, url:`https://github.com/${CONFIG.user}/${r.name}`, pushed:null, created:null, homepage:r.homepage || '', fork:false }));
 
 /* Offline activity, used when the events API can't be reached. */
 const FALLBACK_EVENTS = [
-  { type:'PushEvent', repo:'mitticloud', at:'2026-10-17T14:17:00Z', commits:3 },
-  { type:'PushEvent', repo:'mitticloud', at:'2026-10-16T17:44:35Z', commits:2 },
-  { type:'PushEvent', repo:'mitticloud', at:'2026-10-16T09:38:46Z', commits:1 },
-  { type:'PushEvent', repo:'mittimotion', at:'2026-10-03T08:12:50Z', commits:2 },
-  { type:'PushEvent', repo:'clipblitz-ai-shorts', at:'2026-10-02T10:04:53Z', commits:4 },
-  { type:'PushEvent', repo:'Aerolink', at:'2026-10-01T12:19:16Z', commits:1 }
+  { type:'PushEvent', repo:'mitticloud', at:'2026-12-19T12:44:21Z' },
+  { type:'PushEvent', repo:'clipblitz-ai-shorts', at:'2026-12-18T15:05:06Z' },
+  { type:'CreateEvent', repo:'unibot', at:'2026-12-18T14:59:39Z' },
+  { type:'PushEvent', repo:'leadforge-ox', at:'2026-12-18T10:53:41Z' },
+  { type:'PushEvent', repo:'mittigrid', at:'2026-12-18T10:26:54Z' },
+  { type:'ReleaseEvent', repo:'Aerolink', at:'2026-12-18T02:01:54Z' }
 ];
 
 /* =====================================================================
@@ -77,7 +78,7 @@ const CASES = {
   },
   'clipblitz-ai-shorts': {
     id:'clipblitz-ai-shorts', title:'ClipBlitz', tagline:'Long video in. The clips that matter out.', year:'2026',
-    categories:['AI','Tools'], license:null, repo:'clipblitz-ai-shorts', art:'video', image:'images/video.jpg',
+    categories:['AI','Tools'], license:null, repo:'clipblitz-ai-shorts', art:'video', image:'images/studio.jpg',
     story:[
       'Most auto-clippers slice a long video every thirty seconds and hope. ClipBlitz runs a story pass first, segmenting the episode into self-contained setups, build-ups and payoffs. A drafting pass then finds the tightest cut inside each story, favouring laughter and vocal energy, and snaps edits to sentence boundaries so nothing starts mid-word.',
       'An independent judge reads the final transcript and issues a pass or fail, which feeds a traceable score built from real ratings rather than invented confidence. On top of the cuts sit auto-captions, 9:16 blur-pad framing, a copyright-claim risk report and an optional route to publish on YouTube. It runs locally, with no watermark and no monthly fee.'
@@ -85,8 +86,8 @@ const CASES = {
     highlights:['Story-first segmentation, then drafting','Independent LLM judge with pass / fail verdicts','Traceable clip scores from real ratings','Laughter detection and energy-aware cuts','Animated captions and 9:16 blur-pad framing','One-click Windows release with bundled ffmpeg','Phone remote + MCP plugin for agent-driven editing'],
     stack:['Python','LLM tooling','FFmpeg','MCP','YouTube API'],
     release:{ tag:'v5.7.3', name:'ClipBlitz Studio 5.7.3', published:'2026-11-18T17:22:09Z', assets:[
-      { name:'ClipBlitzStudio-5.7.3-windows.zip', size:255515156, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio-5.7.3-windows.zip' },
-      { name:'ClipBlitzStudio-5.7.3-setup.exe', size:183480172, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio-5.7.3-setup.exe' },
+      { name:'ClipBlitzStudio-5.7.3-windows.zip', size:255831019, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio-5.7.3-windows.zip' },
+      { name:'ClipBlitzStudio-5.7.3-setup.exe', size:183637393, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio-5.7.3-setup.exe' },
       { name:'ClipBlitzStudio.apk', size:34680, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/ClipBlitzStudio.apk' },
       { name:'checksums.txt', size:284, url:'https://github.com/agra-aarav15/clipblitz-ai-shorts/releases/download/v5.7.3/checksums.txt' }
     ]}
@@ -100,11 +101,11 @@ const CASES = {
     ],
     highlights:['Expressive 3D companion with motion','Native mouse + keyboard control','Playwright browser automation','58+ PC, IDE and developer tools','Distributed triple-daemon architecture','Episodic memory across sessions','Ships for Windows, Android, macOS and Linux'],
     stack:['JavaScript','Three.js','Playwright','Electron','Android'],
-    release:{ tag:'v1.5.0-all-phases', name:'MYRAA v1.5.0', published:'2026-08-30T14:23:50Z', assets:[
-      { name:'MYRAA-Setup-1.0.0.exe', size:117100000, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0-all-phases/MYRAA-Setup-1.0.0.exe' },
-      { name:'MYRAA-Portable-1.0.0.exe', size:116900000, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0-all-phases/MYRAA-Portable-1.0.0.exe' },
-      { name:'MYRAA.apk', size:2700000, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0-all-phases/MYRAA.apk' },
-      { name:'MYRAA-v1.0.0-Windows-Universal-Portable.zip', size:165700000, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0-all-phases/MYRAA-v1.0.0-Windows-Universal-Portable.zip' }
+    release:{ tag:'v1.5.0', name:'MYRAA v1.5.0', published:'2026-12-17T15:47:00Z', assets:[
+      { name:'MYRAA-Setup-1.5.0.exe', size:112300781, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0/MYRAA-Setup-1.5.0.exe' },
+      { name:'MYRAA-Portable-1.5.0.exe', size:98181419, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0/MYRAA-Portable-1.5.0.exe' },
+      { name:'MYRAA-v1.5.0-Windows-Universal-Portable.zip', size:154978027, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0/MYRAA-v1.5.0-Windows-Universal-Portable.zip' },
+      { name:'SHA256SUMS.txt', size:289, url:'https://github.com/agra-aarav15/MYRAA/releases/download/v1.5.0/SHA256SUMS.txt' }
     ]}
   },
   'aerolink': {
@@ -114,32 +115,64 @@ const CASES = {
       'AeroLink is firmware for the ESP32 family that turns a six-dollar board into a capable Wi-Fi range extender. It is written in C on ESP-IDF and managed entirely from a pure-black, frosted-glass dashboard that the board serves itself — no cloud account, no companion app.',
       'The control room covers the things you actually need from a network box: a Wi-Fi scanner, firewall access rules, port forwarding, DHCP reservations and over-the-air updates. It speaks MQTT to Home Assistant with auto-discovery, and supports a wired Ethernet uplink on WT32-ETH01 for a more permanent install.'
     ],
-    highlights:['Native ESP32, S2 and S3 support','Self-hosted glassmorphism dashboard','Firewall ACLs and port forwarding','DHCP reservations and OTA updates','Home Assistant over MQTT','Ethernet uplink on WT32-ETH01','Flash packages for every board'],
+    highlights:['Native ESP32, C5, C6, S2 and S3 support','Self-hosted glassmorphism dashboard','Firewall ACLs and port forwarding','DHCP reservations and OTA updates','Home Assistant over MQTT','Ethernet uplink on WT32-ETH01','Flash packages for every supported board'],
     stack:['C','ESP-IDF','FreeRTOS','ESP32','MQTT','PlatformIO'],
-    release:{ tag:'build-21', name:'AeroLink Firmware — Build #21', published:'2026-10-01T12:21:39Z', assets:[
-      { name:'aerolink-esp32-flash.zip', size:917675, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-21/aerolink-esp32-flash.zip' },
-      { name:'aerolink-esp32.bin', size:1385312, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-21/aerolink-esp32.bin' }
+    release:{ tag:'build-26', name:'AeroLink Firmware — Build #26', published:'2026-12-18T02:01:54Z', assets:[
+      { name:'aerolink-dashboard.png', size:41873, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-dashboard.png' },
+      { name:'aerolink-esp32-flash.zip', size:925862, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32-flash.zip' },
+      { name:'aerolink-esp32.bin', size:1395856, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32.bin' },
+      { name:'aerolink-esp32c5-flash.zip', size:933387, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32c5-flash.zip' },
+      { name:'aerolink-esp32c5.bin', size:1509616, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32c5.bin' },
+      { name:'aerolink-esp32c6-flash.zip', size:938734, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32c6-flash.zip' },
+      { name:'aerolink-esp32c6.bin', size:1502368, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32c6.bin' },
+      { name:'aerolink-esp32s2-flash.zip', size:903595, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32s2-flash.zip' },
+      { name:'aerolink-esp32s2.bin', size:1366368, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32s2.bin' },
+      { name:'aerolink-esp32s3-flash.zip', size:922024, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32s3-flash.zip' },
+      { name:'aerolink-esp32s3.bin', size:1406960, url:'https://github.com/agra-aarav15/Aerolink/releases/download/build-26/aerolink-esp32s3.bin' }
     ]}
   },
   'mittigrid': {
     id:'mittigrid', title:'MittiGrid', tagline:'Every device you own, one brain.', year:'2026',
-    categories:['AI','Hardware','Tools'], license:'AGPL-3.0', repo:'mittigrid', art:'mesh', image:'images/mesh.jpg',
+    categories:['AI','Hardware','Tools'], license:'AGPL-3.0', repo:'mittigrid', art:'mesh', image:'images/grid.jpg',
     story:[
       'Every home is hiding a datacenter in plain sight: phones in drawers, laptops that sleep, the old PC by the TV. MittiGrid connects those machines over a LAN or Tailscale mesh and pools their compute so several small devices can carry one large job.',
       'A coordinator generates a llama.cpp tensor-split command from the live pool, while agents join from PCs and Android phones through a one-shot Termux onboarding script. Grid Chat proves it end to end with a real Gemma model, real answers, and tokens-per-second taken directly from the server’s own timings — never invented.'
     ],
     highlights:['Pools compute across LAN or Tailscale','Real llama.cpp + Gemma 3n inference','One-shot Android / Termux onboarding','Live device split per job','Tokens/sec from real server timings','Monochrome dashboard and grid chat'],
-    stack:['JavaScript','Node.js','llama.cpp','Tailscale','Termux','Gemma']
+    stack:['JavaScript','Node.js','llama.cpp','Tailscale','Termux','Gemma'],
+    release:{ tag:'v0.1.0', name:'MittiGrid v0.1.0', published:'2026-12-18T02:00:35Z', assets:[
+      { name:'mittigrid-v0.1.0-poc.zip', size:282968, url:'https://github.com/agra-aarav15/mittigrid/releases/download/v0.1.0/mittigrid-v0.1.0-poc.zip' }
+    ]}
   },
   'mittimotion': {
-    id:'mittimotion', title:'MittiMotion', tagline:'A video editor that lives in your browser.', year:'2026',
-    categories:['AI','Web','Tools'], license:'AGPL-3.0', repo:'mittimotion', art:'video', image:'images/video.jpg',
+    id:'mittimotion', title:'MittiMotion', tagline:'A motion-graphics editor that never uploads your footage.', year:'2026',
+    categories:['AI','Product','Tools'], license:'AGPL-3.0-or-later', repo:'mittimotion', art:'video', image:'images/motion.jpg',
     story:[
-      'MittiMotion is a Filmora-style timeline in a browser tab: tracks, timestamps, a playhead and a live preview, all running locally with no server in the middle. Import a clip, describe the edit, and Gemini returns a plan of cuts, reordering and text overlays with exact timings that fills the timeline automatically.',
-      'The free path is deliberately useful without a key — two built-in edit styles create a punchy short or a clean reel out of the box. Manual editing always works: drag clips, trim edges, split at the playhead, tune type and shapes. The honest limits are documented too: inline video requests are capped and exports are silent WebM for now.'
+      'MittiMotion is a free, local-first motion-graphics video editor for Windows, Linux and Android. It runs as an Electron desktop app and a Capacitor build for phones, with a real multi-track timeline — media lanes, a playhead, an inspector and a live preview — instead of a single-clip trimmer.',
+      'The design rule is written into the product: media is referenced in place on desktop. Nothing is uploaded or sent anywhere, and there is no account, no server and no subscription. It is built in TypeScript across React 19 and Vite, and the codebase type-checks with tsc --noEmit on every build.',
+      'The 0.4.0 release ships a Windows installer and a portable executable, a Linux AppImage and .deb, and an Android APK — the same project as four different packages rather than three separate codebases.'
     ],
-    highlights:['Real multi-track timeline in the browser','Prompt-driven edits with Gemini','Two built-in styles, no key needed','Manual trim, split, drag and text tools','Zero servers — your media stays local','Project JSON for editable timelines'],
-    stack:['JavaScript','React','Vite','Gemini API','Canvas']
+    highlights:['Windows, Linux and Android from one codebase','Multi-track timeline with inspector and live preview','Media referenced in place — nothing uploaded','No account, no server, no subscription','TypeScript throughout, checked with tsc --noEmit','Electron desktop and Capacitor Android builds','AGPL-3.0-or-later, released as v0.4.0'],
+    stack:['TypeScript','React','Vite','Electron','Capacitor'],
+    release:{ tag:'v0.4.0', name:'MittiMotion v0.4.0 (V3 Studio)', published:'2026-12-17T11:05:31Z', assets:[
+      { name:'MittiMotion-Setup-0.4.0.exe', size:116776107, url:'https://github.com/agra-aarav15/mittimotion/releases/download/v0.4.0/MittiMotion-Setup-0.4.0.exe' },
+      { name:'MittiMotion-0.4.0-win-x64.exe', size:101869417, url:'https://github.com/agra-aarav15/mittimotion/releases/download/v0.4.0/MittiMotion-0.4.0-win-x64.exe' },
+      { name:'MittiMotion-0.4.0-android-release.apk', size:6911635, url:'https://github.com/agra-aarav15/mittimotion/releases/download/v0.4.0/MittiMotion-0.4.0-android-release.apk' },
+      { name:'MittiMotion-0.4.0-linux-x86_64.AppImage', size:137332198, url:'https://github.com/agra-aarav15/mittimotion/releases/download/v0.4.0/MittiMotion-0.4.0-linux-x86_64.AppImage' },
+      { name:'MittiMotion-0.4.0-linux-amd64.deb', size:106582212, url:'https://github.com/agra-aarav15/mittimotion/releases/download/v0.4.0/MittiMotion-0.4.0-linux-amd64.deb' },
+      { name:'SHA256SUMS.txt', size:763, url:'https://github.com/agra-aarav15/mittimotion/releases/download/v0.4.0/SHA256SUMS.txt' }
+    ]}
+  },
+  'unibot': {
+    id:'unibot', title:'UniBot', tagline:'One idea in. Six agents. A product at the end.', year:'2026',
+    categories:['AI','Tools'], license:'MIT', repo:'unibot', art:'network', image:'images/unibot.jpg',
+    story:[
+      'UniBot is a self-hosted AI worker that runs a business loop on your own machine. You give it a niche; it researches the market, produces a sellable PDF and ZIP, writes the storefront listing, and files the result in a dated outbox folder. There is no account, no signup and no server to log into — it is a folder you double-click, and deleting the folder leaves nothing behind.',
+      'The daemon binds to loopback only at 127.0.0.1:4317, keeps its work in a SQLite queue on Node’s built-in node:sqlite, and is built to survive interruption: crash recovery, three retries per task, a UNIQUE key that permits one run per day, and idempotent output so a restarted run does not duplicate yesterday’s product. The test suite covers 68 cases.',
+      'It splits the business into six agents — market research, coding, marketing, sales, operations and finance. They are listed here as they actually stand: research, coding, marketing and operations are wired end to end; sales and finance are dashboards and task lists only, with no seller account connected yet.'
+    ],
+    highlights:['Six-agent loop: research, code, list, write','Runs entirely on your machine — no account or server','Loopback-only API on 127.0.0.1:4317','SQLite queue with crash recovery and 3 retries','One run per day, enforced by a UNIQUE key','68 tests covering the pipeline','Honest status: sales and finance are not wired'],
+    stack:['JavaScript','Node.js','SQLite','Ollama','Groq','Gemini']
   },
   'leadpilot-whatsapp-ai': {
     id:'leadpilot-whatsapp-ai', title:'LeadPilot', tagline:'A WhatsApp sales rep that never sleeps.', year:'2026',
@@ -149,7 +182,11 @@ const CASES = {
       'The interesting engineering is in not dropping a lead: a 30-second timeout, retries with backoff, a repair pass for reasoning models and a graceful fallback reply. Groq is the primary brain with Gemini as failover, while idempotent message handling makes webhook retries harmless. A drag-and-drop kanban dashboard keeps the human loop in charge.'
     ],
     highlights:['AI replies in the lead’s own language','0–100 scoring with auto-promotion at 60','Groq primary + Gemini failover','Meta Cloud API, QR mode and n8n','Drag-and-drop sales kanban','Fallback reply when AI is unavailable'],
-    stack:['JavaScript','Node.js','WhatsApp Cloud API','n8n','Groq','Gemini']
+    stack:['JavaScript','Node.js','WhatsApp Cloud API','n8n','Groq','Gemini'],
+    release:{ tag:'v2.0.0', name:'LeadPilot v2.0.0', published:'2026-09-01T12:19:41Z', assets:[
+      { name:'leadpilot-2.0.0-runnable.zip', size:16700541, url:'https://github.com/agra-aarav15/leadpilot-whatsapp-ai/releases/download/v2.0.0/leadpilot-2.0.0-runnable.zip' },
+      { name:'leadpilot-2.0.0.zip', size:84209, url:'https://github.com/agra-aarav15/leadpilot-whatsapp-ai/releases/download/v2.0.0/leadpilot-2.0.0.zip' }
+    ]}
   },
   'leadforge-ox': {
     id:'leadforge-ox', title:'LeadForge', tagline:'Hunt, reach, close — in one workspace.', year:'2026',
