@@ -4,8 +4,7 @@
 'use strict';
 const hero = document.querySelector('.hero');
 const canvas = document.getElementById('lens');
-const title = document.querySelector('.name');
-if (!hero || !canvas || !title) return;
+const title = document.querySelector('.hero-name');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
@@ -14,11 +13,6 @@ if (!gl) return;                                   // the normal HTML heading st
 /* one span per letter, so canvas text lines up exactly with the real heading */
 const letters = [];
 title.querySelectorAll('.line').forEach(line => {
-  const existing = line.querySelectorAll('span.ch');
-  if (existing.length) {
-    existing.forEach(s => letters.push(s));
-    return;
-  }
   const chars = [...line.textContent.trim()];
   line.textContent = '';
   chars.forEach(c => {
@@ -132,7 +126,7 @@ gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
 const text = document.createElement('canvas');
 const ctx = text.getContext('2d');
 const coarse = matchMedia('(pointer: coarse)').matches;
-const state = { w: 0, h: 0, dpr: 1, box: null, intro: -1, visible: true, raf: 0, t0: 0 };
+const state = { w: 0, h: 0, dpr: 1, box: null, intro: -1, visible: true, raf: 0 };
 
 function drawText(progress) {
   const heroBox = hero.getBoundingClientRect();
@@ -149,12 +143,12 @@ function drawText(progress) {
     const k = Math.min(1, Math.max(0, (progress - i * .055) / .42));
     const ease = 1 - Math.pow(1 - k, 4);
     ctx.globalAlpha = ease;
-    ctx.fillText(el.textContent, r.left - heroBox.left, r.top - heroBox.top + ascent + (1 - ease) * size * .45);
+    ctx.fillText(el.textContent, r.left - heroBox.left, r.top - heroBox.top + ascent + (1 - ease) * size * .55);
     x0 = Math.min(x0, r.left - heroBox.left); x1 = Math.max(x1, r.right - heroBox.left);
     y0 = Math.min(y0, r.top - heroBox.top); y1 = Math.max(y1, r.bottom - heroBox.top);
   });
   ctx.globalAlpha = 1;
-  state.box = { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+  state.box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, text);
 }
 
@@ -169,7 +163,11 @@ function resize() {
   const w = hero.clientWidth, h = hero.clientHeight;
   if (!w || !h) return;
   state.w = w; state.h = h;
-  state.dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 1.75);
+  /* keep the lens sharp but cap the pixel count, so weak GPUs (MX150 class) stay smooth */
+  const lowPower = coarse || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const cap = lowPower ? 1 : 1.5;
+  const budget = lowPower ? 1.1e6 : 2.2e6;
+  state.dpr = Math.max(0.75, Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(budget / Math.max(1, w * h))));
   canvas.width = text.width = Math.round(w * state.dpr);
   canvas.height = text.height = Math.round(h * state.dpr);
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -190,9 +188,9 @@ function aim(x, y) {
   const r = hero.getBoundingClientRect();
   pointer.x = x - r.left; pointer.y = y - r.top; pointer.at = performance.now();
 }
-  hero.addEventListener('pointermove', e => aim(e.clientX, e.clientY), { passive: true });
-  hero.addEventListener('touchmove', e => { if (e.touches && e.touches[0]) aim(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-  hero.addEventListener('pointerdown', e => { aim(e.clientX, e.clientY); pulseV += 5; }, { passive: true });
+hero.addEventListener('pointermove', e => aim(e.clientX, e.clientY), { passive: true });
+hero.addEventListener('touchmove', e => aim(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+hero.addEventListener('pointerdown', e => { aim(e.clientX, e.clientY); pulseV += 5; }, { passive: true });
 
 function frame(now) {
   state.raf = 0;
@@ -203,15 +201,6 @@ function frame(now) {
     drawText(s);
     if (s > 1.4) state.intro = -1;
   }
-  let k = 0;
-  try {
-    const r = hero.getBoundingClientRect();
-    if (r.bottom < 0) return;
-    k = Math.max(0, Math.min(1, -r.top / (state.h * .75)));
-  } catch {}
-  const fade = Math.max(0, 1 - k * 1.05);
-  canvas.style.opacity = fade < 0.99 ? fade.toFixed(3) : '';
-  if (fade <= 0.01) { if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; } return; }
   const b = state.box;
   const radius = Math.max(56, Math.min(150, Math.min(state.w, state.h) * .155));
   const idle = now - pointer.at > 2600;
@@ -240,26 +229,18 @@ function frame(now) {
 function wake() { if (!state.raf && state.visible && !document.hidden) state.raf = requestAnimationFrame(frame); }
 
 new IntersectionObserver(([e]) => { state.visible = e.isIntersecting; wake(); }).observe(hero);
-let scrollTick = 0;
-addEventListener('scroll', () => {
-  if (scrollTick) return;
-  scrollTick = requestAnimationFrame(() => { scrollTick = 0; wake(); });
-}, { passive: true });
 document.addEventListener('visibilitychange', wake);
 addEventListener('themechange', () => { colours(); wake(); });
 canvas.addEventListener('webglcontextlost', () => { hero.classList.remove('gl'); state.visible = false; });
 
-  const intro = () => { state.intro = performance.now(); wake(); };
-  /* also watch data-theme directly in case theme is changed without dispatching themechange */
-  new MutationObserver(() => { colours(); wake(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  Promise.all([document.fonts.load('900 100px "DMS Display"'), document.fonts.ready]).finally(() => {
-    colours();
-    resize();
-    new ResizeObserver(() => {
-      if (hero.clientWidth !== state.w || hero.clientHeight !== state.h) resize();
-    }).observe(hero);
-  if (window.PORTFOLIO_ENTERED) { drawText(9); wake(); }
+const intro = () => { state.intro = performance.now(); wake(); };
+Promise.all([document.fonts.load('900 100px "DMS Display"'), document.fonts.ready]).finally(() => {
+  colours();
+  resize();
+  new ResizeObserver(() => {
+    if (hero.clientWidth !== state.w || hero.clientHeight !== state.h) resize();
+  }).observe(hero);
+  if (window.PORTFOLIO_ENTERED) { document.documentElement.classList.contains('no-loader') ? drawText(9) : intro(); wake(); }
   else addEventListener('entered', intro, { once: true });
-  setTimeout(() => { if (!hero.classList.contains('gl') && window.PORTFOLIO_ENTERED) { drawText(9); wake(); } }, 2000);
-  });
+});
 })();

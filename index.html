@@ -3,60 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aarav Agrawal — AI-focused developer</title>
-<meta name="description" content="Aarav Agrawal is an AI-focused developer building AI tools, web interfaces, Python tools and ESP32 firmware. Projects sync live from GitHub.">
-<meta name="theme-color" content="#090a0b">
-<meta name="portfolio-version" content="v3-complete-2026-12-25">
+<title>Aarav Agrawal — young builder and AI engineer-coder</title>
+<meta name="description" content="Aarav Agrawal is a young builder and AI engineer-coder. He writes AI tools, self-hosted apps and ESP32 firmware with his own time and taste. Every project syncs live from GitHub.">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://aarav.runs-on.dev/">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Aarav Agrawal — young builder and AI engineer-coder">
+<meta property="og:description" content="AI tools, self-hosted apps and ESP32 firmware, written with his own time and taste. Every project syncs live from GitHub.">
 <meta property="og:url" content="https://aarav.runs-on.dev/">
-<meta property="og:title" content="Aarav Agrawal — AI-focused developer">
-<meta property="og:description" content="AI tools, web interfaces, Python tools and ESP32 firmware — built with care, synced live from GitHub.">
 <meta property="og:image" content="https://aarav.runs-on.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23000'/%3E%3Cpath d='M18 47 32 16l14 31M24 37h16' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/dmsans.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/dmsans-display.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='black'/%3E%3Cpath d='M16 7l9 17H7z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.github.com" crossorigin>
-<link rel="preconnect" href="https://avatars.githubusercontent.com">
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/styles.css">
-<link rel="stylesheet" href="assets/finish.css">
+<link rel="stylesheet" href="assets/merge.css">
 <script>
-/* runs before first paint: flags JS, restores the saved theme */
-(function(){var d=document.documentElement;d.classList.add('js','is-loading');
-try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.dataset.theme=t}}catch(e){}})();
+  /* Runs before paint: saved theme, and whether to show the loading screen. */
+  (function () {
+    var d = document.documentElement;
+    try {
+      if (sessionStorage.getItem('entered') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-loader');
+    } catch (e) {}
+    if (!d.classList.contains('no-loader')) d.classList.add('loading');
+  })();
 </script>
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
 
 <!-- ============================ LOADER ============================ -->
-<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
-  <div class="loader__half loader__half--top"></div>
-  <div class="loader__half loader__half--bot"></div>
-  <div class="loader__center">
-    <div class="loader__name" aria-hidden="true">Aarav Agrawal</div>
-    <div class="loader__meter">
-      <div class="loader__bar"><i></i></div>
-      <span class="loader__cap">Loading type</span>
-    </div>
+<div id="loader" role="status" aria-label="Loading">
+  <div class="half top"></div><div class="half bottom"></div>
+  <div class="loader-body">
+    <svg viewBox="0 0 600 260" aria-hidden="true">
+      <path class="beam" pathLength="1" d="M0 168 L262 128"/>
+      <path class="prism" pathLength="1" d="M300 52 L368 176 L232 176 Z"/>
+      <path class="inner" pathLength="1" d="M262 128 L336 118"/>
+      <g class="rays">
+        <path pathLength="1" style="--c:var(--s1)" d="M336 118 L600 70"/>
+        <path pathLength="1" style="--c:var(--s2)" d="M336 118 L600 108"/>
+        <path pathLength="1" style="--c:var(--s3)" d="M336 118 L600 146"/>
+        <path pathLength="1" style="--c:var(--s4)" d="M336 118 L600 184"/>
+        <path pathLength="1" style="--c:var(--s5)" d="M336 118 L600 222"/>
+      </g>
+    </svg>
+    <div class="count"><span id="load-num">0</span></div>
+    <div class="what" id="load-what">Opening</div>
   </div>
-  <div class="loader__num" aria-hidden="true">000</div>
 </div>
 
-<!-- ============================ BACKDROP ============================ -->
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="progress" aria-hidden="true"></div>
 
-
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
-
-
-
-<!-- ============================ NAV ============================ -->
+<!-- ============================ HEADER (old site) ============================ -->
 <header class="nav">
   <nav class="nav__pill glass" aria-label="Primary">
-    <a class="nav__logo" href="#top" aria-label="Aarav Agrawal, back to top" data-magnet>AA</a>
+    <a class="nav__logo" href="#top" aria-label="Aarav Agrawal, back to top">AA</a>
     <div class="nav__links" id="navLinks">
       <ul>
         <li><a href="#profile">Profile</a></li>
@@ -72,15 +77,19 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.dataset.th
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m20 20-3.4-3.4"/></svg>
       <kbd id="paletteKbd">⌘K</kbd>
     </button>
+    <button class="nav__btn" id="soundBtn" type="button" aria-label="Mute interface sounds" aria-pressed="true" title="Interface sounds">
+      <svg class="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5H4Z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+      <svg class="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5H4Z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
+    </button>
     <button class="nav__btn" id="themeBtn" type="button" aria-label="Switch to light theme">
-      <svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
     </button>
     <button class="nav__btn nav__burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </nav>
 </header>
 
-<div class="menu" id="menu">
+<div class="menu" id="menu" aria-hidden="true">
   <a href="#profile" style="--i:0">Profile</a>
   <a href="#work" style="--i:1">Work</a>
   <a href="#projects" style="--i:2">Projects</a>
@@ -88,191 +97,164 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.dataset.th
   <a href="#contact" style="--i:4">Contact</a>
 </div>
 
-<main id="main">
+<main>
 
 <!-- ============================ HERO ============================ -->
-<section class="hero" id="top">
-  <div class="focal-light" aria-hidden="true"><i></i></div>
-  <div class="wrap hero__wrap" id="heroWrap">
-    <p class="role fx" style="--d:.05s">
+<header class="hero" id="top">
+  <canvas id="lens" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="role">
       <span>I code</span>
       <span class="roller" aria-hidden="true"><span class="roller__track"><span>AI tools</span><span>web interfaces</span><span>Python tools</span><span>ESP32 firmware</span><span>AI tools</span></span></span>
       <span class="sr-only">AI tools, web interfaces, Python tools and ESP32 firmware</span>
     </p>
-    <h1 class="name" aria-label="Aarav Agrawal">
+    <h1 class="hero-name" aria-label="Aarav Agrawal">
       <span class="line" aria-hidden="true">Aarav</span>
       <span class="line" aria-hidden="true">Agrawal</span>
     </h1>
-    <div class="hero__foot">
-      <div class="hero__copy fx" style="--d:.45s">
-        <p class="lede">I build AI tools, interfaces and small systems. From a video studio on your desktop to firmware on an ESP32 — I care about the whole thing.</p>
-        <div class="cta">
-          <a class="btn btn--solid btn--down" href="#work" data-magnet><span>See the work</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          <a class="btn btn--glass" href="https://github.com/agra-aarav15" target="_blank" rel="noopener" data-magnet><span>GitHub</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <div class="hero-foot">
+      <div class="hero__copy">
+        <p>Young builder and AI engineer-coder. I write code with my own time and taste.</p>
+        <div class="actions">
+          <a class="btn solid magnetic" href="#work">See the work</a>
+          <a class="btn glass magnetic" href="https://github.com/agra-aarav15" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <a class="live glass fx" id="live" href="https://github.com/agra-aarav15" target="_blank" rel="noopener" style="--d:.6s">
+      <a class="live glass" id="live" href="https://github.com/agra-aarav15" target="_blank" rel="noopener">
         <img class="live__av" src="https://avatars.githubusercontent.com/u/254219160?s=96&amp;v=4" alt="" width="44" height="44" referrerpolicy="no-referrer" onerror="this.remove()">
         <span class="live__txt"><strong>agra-aarav15</strong><span id="liveLine">Syncing with GitHub</span></span>
         <i class="live__dot" aria-hidden="true"></i>
       </a>
     </div>
   </div>
-</section>
+  <div class="ticker" aria-label="Recently updated"><div class="track" id="ticker"></div></div>
+</header>
 
-<!-- ============================ MARQUEE STRIP ============================ -->
-<div class="strip" aria-hidden="true">
-  <div class="strip__track">
-    <span>cfnkurties.in</span><span>AeroLink</span><span>ClipBlitz</span><span>MYRAA</span><span>MittiCloud</span><span>MittiGrid</span><span>MittiMotion</span><span>LeadPilot</span><span>LeadForge</span><span>LowKey 3D</span>
-    <span>cfnkurties.in</span><span>AeroLink</span><span>ClipBlitz</span><span>MYRAA</span><span>MittiCloud</span><span>MittiGrid</span><span>MittiMotion</span><span>LeadPilot</span><span>LeadForge</span><span>LowKey 3D</span>
+<!-- ============================ MOVING TYPE BANDS ============================ -->
+<div class="bands-clip">
+  <div class="bands" aria-hidden="true">
+    <div class="band" data-dir="-1"><div></div></div>
+    <div class="band outline" data-dir="1"><div></div></div>
   </div>
 </div>
 
 <!-- ============================ PROFILE ============================ -->
-<section class="section profile" id="profile" aria-labelledby="profile-h">
-  <div class="wrap">
-    <h2 class="sr-only" id="profile-h">Profile</h2>
-    <p class="statement" id="statement">I got into code because I wanted to know how things on a screen work. Now I make AI tools, small self-hosted systems and ESP32 firmware, and I want as much of it as possible to stay free.</p>
-    <div class="profile__grid">
-      <div class="profile__text fx">
-        <p>I’m an AI-focused developer who likes the whole stack — a React interface, a Python tool, or firmware on a six-dollar chip. I care about how it looks, how fast it feels, and whether it actually works.</p>
-        <p>Lately that means AI tools like ClipBlitz, MYRAA and LeadPilot, alongside self-hosted systems like MittiCloud and MittiGrid — most recently <strong>AeroLink</strong>, a Wi-Fi range extender that serves its own glass dashboard. Lower down the stack, I write Python utilities and C firmware.</p>
-        <p>Based in India. Learning in public.</p>
-      </div>
-      <ul class="stats">
-        <li class="stat glass fx" data-tilt="6"><b id="statSince">2025</b><span>Building since</span></li>
-        <li class="stat glass fx" data-tilt="6" style="--d:.08s"><b id="statRepos" data-count="" data-target="0">0</b><span>Public projects</span></li>
-        <li class="stat glass fx" data-tilt="6" style="--d:.16s"><b id="statStars" data-count="" data-target="0">0</b><span>GitHub stars</span></li>
-        <li class="stat glass fx" data-tilt="6" style="--d:.24s"><b id="statLangs" data-count="" data-target="0">0</b><span>Languages used</span></li>
-      </ul>
-      <aside class="profile__card glass fx" data-tilt="1.4" style="--d:.1s">
-        <span class="pcard__ghost" aria-hidden="true">AA</span>
-        <div class="pcard__who">
-          <img id="profAvatar" src="https://avatars.githubusercontent.com/u/254219160?s=144&amp;v=4" alt="Aarav Agrawal on GitHub" width="52" height="52" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
-          <div class="pcard__id">
-            <b>Aarav Agrawal</b>
-            <span>@agra-aarav15 · on GitHub since <i id="profSince">2025</i></span>
-          </div>
-          <i class="pcard__led" aria-hidden="true"></i>
-        </div>
-        <ul class="pcard__rows">
-          <li><span>Base</span><b id="profBase">India</b></li>
-          <li><span>Codes in</span><b>C · Python · JavaScript · TypeScript</b></li>
-          <li><span>Live from GitHub</span><b id="profStats">Pulling repos, stars and languages…</b></li>
-        </ul>
-        <div class="pcard__chips"><span>Open to collaborations</span><span>Open source</span><span>Learning in public</span><span>AI + web</span></div>
-        <a class="link pcard__foot" href="https://github.com/agra-aarav15" target="_blank" rel="noopener"><span>github.com/agra-aarav15</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </aside>
+<section class="about wrap profile" id="profile" aria-label="Profile">
+  <p class="lit" id="about"></p>
+  <p class="numbers" id="numbers"></p>
+  <div class="profile__grid">
+    <div class="profile__text">
+      <p>I’m a young builder and AI engineer-coder. I like the whole stack: a React interface, a Python tool, or firmware on a small chip. I care about how it looks, how fast it feels, and whether it works.</p>
+      <p>Lately that means AI tools: ClipBlitz, MittiMotion, MYRAA and LeadPilot. Lower down the stack, I write Python tools and C firmware, most recently <strong>AeroLink</strong>, a Wi-Fi range extender that serves its own glass dashboard.</p>
+      <p>I write code with my own time and taste. Based in Uttar Pradesh, India.</p>
     </div>
+    <ul class="stats">
+      <li class="stat glass"><b>2025</b><span>Building since</span></li>
+      <li class="stat glass"><b id="statRepos" data-n="0">0</b><span>Public projects</span></li>
+      <li class="stat glass"><b id="statStars" data-n="0">0</b><span>GitHub stars</span></li>
+      <li class="stat glass"><b id="statLangs" data-n="0">0</b><span>Languages used</span></li>
+    </ul>
+    <aside class="profile__card glass">
+      <span class="pcard__ghost" aria-hidden="true">AA</span>
+      <div class="pcard__who">
+        <img id="profAvatar" src="https://avatars.githubusercontent.com/u/254219160?s=144&amp;v=4" alt="Aarav Agrawal on GitHub" width="52" height="52" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+        <div class="pcard__id">
+          <b>Aarav Agrawal</b>
+          <span>@agra-aarav15 · on GitHub since <i id="profSince">2025</i></span>
+        </div>
+        <i class="pcard__led" aria-hidden="true"></i>
+      </div>
+      <ul class="pcard__rows">
+        <li><span>Base</span><b>Uttar Pradesh, India</b></li>
+        <li><span>Codes in</span><b>C · Python · JavaScript · TypeScript</b></li>
+        <li><span>Live from GitHub</span><b id="profStats">Pulling repos, stars and languages…</b></li>
+      </ul>
+      <div class="pcard__chips"><span>Young builder</span><span>AI engineer-coder</span><span>Open source</span><span>Own time, own taste</span></div>
+      <a class="link pcard__foot" href="https://github.com/agra-aarav15" target="_blank" rel="noopener"><span>github.com/agra-aarav15</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </aside>
   </div>
 </section>
 
 <!-- ============================ WORK ============================ -->
-<section class="section work" id="work">
-  <div class="wrap">
-    <header class="sec-head">
-      <h2 data-split>Selected work.</h2>
-      <p class="fx">A storefront, a Wi-Fi extender, an AI clipping studio, a desktop companion and a personal cloud. Built from the interface down.</p>
-    </header>
-    <div class="fpanels" id="featured"></div>
+<section id="work" class="wrap section">
+  <h2 class="title"><span>Selected work.</span></h2>
+  <p class="lede">A storefront rebuild, a Wi-Fi extender, an AI clipping studio, a video editor, a 3D companion and a personal cloud. Open any card for the full story, downloads and the read-me.</p>
+  <div class="features" id="features"></div>
+
+  <div class="more">
+    <div class="more__head">
+      <h3>Smaller work.</h3>
+      <p>Also live on GitHub, in less space.</p>
+    </div>
+    <div class="more__grid" id="minis"></div>
   </div>
 </section>
 
-<!-- ============================ TICKER ============================ -->
-<div class="ticker" aria-label="Recently updated">
-  <div class="track" id="ticker"></div>
-</div>
-
-<!-- ============================ MOVING TYPE ============================ -->
-<div class="bands-clip" aria-hidden="true">
-  <div class="bands">
-    <div class="band-row" data-dir="-1"><div></div></div>
-    <div class="band-row outline" data-dir="1"><div></div></div>
+<!-- ============================ PROJECTS ============================ -->
+<section id="projects" class="wrap section">
+  <h2 class="title"><span>Every project.</span></h2>
+  <p class="lede">Every public repository, synced live from GitHub in the order of the most recent push or pull. Filter it, search it, or switch between list and grid.</p>
+  <div class="toolbar">
+    <div class="filters glass" id="filters" role="group" aria-label="Filter by type"><span class="indicator" aria-hidden="true"></span></div>
+    <div class="tools">
+      <label class="search glass">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="Search projects" autocomplete="off" aria-label="Search projects">
+      </label>
+      <button id="view" class="icon-btn glass" type="button" aria-pressed="false" aria-label="Show as grid">
+        <svg class="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <svg class="i-list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
-</div>
-
-<section class="section projects" id="projects">
-  <div class="wrap">
-    <header class="sec-head">
-      <h2 data-split>The whole collection.</h2>
-      <p class="fx">Open-source projects from @agra-aarav15, alongside client work and independent builds. Updated from GitHub.</p>
-    </header>
-    <div class="toolbar fx">
-      <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
-      <div class="sync" id="sync" data-state="loading">
-        <i class="sync__dot" aria-hidden="true"></i>
-        <span id="syncText" aria-live="polite">Syncing with GitHub</span>
-        <button class="sync__btn" id="refresh" type="button" aria-label="Refresh from GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="grid" id="repoGrid" aria-busy="true">
-      <div class="repo repo--sk glass is-lead"><div class="sk" style="width:38px;height:38px;border-radius:12px"></div><div class="sk" style="width:55%;height:26px"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div></div>
-      <div class="repo repo--sk glass"><div class="sk" style="width:38px;height:38px;border-radius:12px"></div><div class="sk" style="width:60%;height:22px"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:60%"></div></div>
-      <div class="repo repo--sk glass"><div class="sk" style="width:38px;height:38px;border-radius:12px"></div><div class="sk" style="width:60%;height:22px"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:60%"></div></div>
-    </div>
-    <div class="grid__more fx">
-      <a class="btn btn--glass" href="https://github.com/agra-aarav15?tab=repositories" target="_blank" rel="noopener" data-magnet><span>All repositories on GitHub</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </div>
+  <ul class="list" id="list"></ul>
+  <p class="empty" id="empty" hidden>No project matches that. <button type="button" id="reset">Show all projects</button></p>
+  <div class="all-repos">
+    <a class="btn glass" href="https://github.com/agra-aarav15?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a>
   </div>
 </section>
 
 <!-- ============================ STACK ============================ -->
-<section class="section stack" id="stack">
-  <div class="wrap">
-    <header class="sec-head">
-      <h2 data-split>What I work with.</h2>
-      <p class="fx">Pick a tool to see which projects use it.</p>
-    </header>
-    <div class="map" id="map">
-      <svg id="wires" aria-hidden="true"></svg>
-      <div class="skills" id="skills"></div>
-      <div class="uses" id="uses"></div>
-    </div>
+<section id="stack" class="wrap section">
+  <h2 class="title"><span>What I work with.</span></h2>
+  <p class="lede">Pick a tool to see which projects use it. No percentage bars — nobody is 95% of a language.</p>
+  <div class="map" id="map">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="skills" id="skills"></div>
+    <div class="uses" id="uses"></div>
   </div>
 </section>
 
 <!-- ============================ CONTACT ============================ -->
-<section class="section contact" id="contact">
-  <div class="wrap">
-    <h2 class="contact__title" data-react aria-label="Let’s make something.">
-      <span class="line" aria-hidden="true">Let’s make</span>
-      <span class="line" aria-hidden="true">something.</span>
-    </h2>
-    <div class="contact__row fx">
-      <a class="btn btn--solid btn--lg" id="mail" href="mailto:aarya121411@gmail.com" data-magnet><span>aarya121411@gmail.com</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <button class="btn btn--glass btn--lg" id="copyEmail" type="button" data-email="aarya121411@gmail.com" data-magnet><span id="copyLabel">Copy email</span></button>
-    </div>
-    <div class="contact__links fx" id="contactLinks" style="--d:.1s"></div>
+<section id="contact" class="wrap section contact">
+  <h2 class="wave" id="wave">Let’s make something.</h2>
+  <p class="lede">I’m open to paid freelance work: landing pages, Python automations and ESP32 builds.</p>
+  <div class="mail glass">
+    <a id="mail" href="mailto:aarya121411@gmail.com">aarya121411@gmail.com</a>
+    <button class="btn solid magnetic" id="copy" type="button">Copy email</button>
   </div>
-  <footer class="wrap foot">
-    <span id="synced">© 2026 Aarav Agrawal. Designed and coded with care.</span>
-    <a class="link" href="#top"><span>Back to top</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-  </footer>
+  <ul class="socials" id="socials"></ul>
 </section>
-
-<noscript><section class="wrap section"><h2>Explore the projects</h2><p>Enable JavaScript for project filters and case studies, or <a href="https://github.com/agra-aarav15?tab=repositories">browse Aarav’s repositories</a>. <a href="/lowkey/">Visit LowKey</a>.</p></section></noscript>
 </main>
 
-<!-- ============================ CASE STUDY ============================ -->
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="modal__back" data-close></div>
-  <div class="modal__panel glass" role="dialog" aria-modal="true" aria-label="Case study">
-    <button class="modal__x" type="button" data-close aria-label="Close case study">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+<footer class="wrap">
+  <p id="synced"></p>
+  <a href="#top" class="btn glass magnetic">Back to top</a>
+</footer>
+
+<!-- ============================ PROJECT SHEET ============================ -->
+<div class="sheet-wrap" id="sheet" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <aside class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <button class="close icon-btn glass" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="modal__scroll" id="modalBody"></div>
-  </div>
+    <div id="sheet-body"></div>
+  </aside>
 </div>
 
-<!-- ============================ COMMAND PALETTE ============================ -->
+<!-- ============================ COMMAND PALETTE (old site) ============================ -->
 <div class="palette" id="palette" aria-hidden="true">
   <div class="palette__back" data-close></div>
   <div class="palette__panel glass" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -286,12 +268,15 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.dataset.th
   </div>
 </div>
 
-<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js" defer></script>
-<script src="content.js" defer></script>
-<script src="assets/app.js" defer></script>
+<noscript><p class="noscript">This portfolio needs JavaScript. All projects are also at <a href="https://github.com/agra-aarav15">github.com/agra-aarav15</a>.</p></noscript>
 
-
+<script src="content.js"></script>
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/hero.js"></script>
 </body>
 </html>
