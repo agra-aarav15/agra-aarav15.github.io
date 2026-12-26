@@ -1,0 +1,874 @@
+{
+  "viewports": {
+    "desktop": {
+      "label": "desktop",
+      "w": 1440,
+      "h": 900,
+      "hScroll": {
+        "docW": 1440,
+        "clW": 1440,
+        "bodyW": 1440,
+        "overflow": 0
+      },
+      "wideEls": [],
+      "images": [],
+      "sections": [
+        {
+          "sid": "top",
+          "name": "hero",
+          "h": 900
+        },
+        {
+          "sid": "profile",
+          "name": "profile",
+          "h": 1442
+        },
+        {
+          "sid": "work",
+          "name": "work",
+          "h": 3125
+        },
+        {
+          "sid": "projects",
+          "name": "projects",
+          "h": 2174
+        },
+        {
+          "sid": "stack",
+          "name": "stack",
+          "h": 1033
+        },
+        {
+          "sid": "contact",
+          "name": "contact",
+          "h": 926
+        }
+      ],
+      "black": [
+        {
+          "sel": ".fpanel",
+          "i": 0,
+          "x": 140,
+          "y": 4906,
+          "w": 1159,
+          "h": 460
+        },
+        {
+          "sel": ".fpanel",
+          "i": 1,
+          "x": 140,
+          "y": 4932,
+          "w": 1159,
+          "h": 435
+        },
+        {
+          "sel": ".fpanel",
+          "i": 2,
+          "x": 140,
+          "y": 4932,
+          "w": 1159,
+          "h": 435
+        },
+        {
+          "sel": ".fpanel",
+          "i": 3,
+          "x": 140,
+          "y": 4932,
+          "w": 1159,
+          "h": 435
+        },
+        {
+          "sel": ".fpanel",
+          "i": 4,
+          "x": 100,
+          "y": 4932,
+          "w": 1240,
+          "h": 466
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 0,
+          "x": 100,
+          "y": 6592,
+          "w": 821,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 1,
+          "x": 937,
+          "y": 6592,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 2,
+          "x": 100,
+          "y": 6889,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 3,
+          "x": 519,
+          "y": 6889,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 4,
+          "x": 937,
+          "y": 6889,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 5,
+          "x": 100,
+          "y": 7187,
+          "w": 403,
+          "h": 300
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 6,
+          "x": 519,
+          "y": 7187,
+          "w": 403,
+          "h": 300
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 7,
+          "x": 937,
+          "y": 7187,
+          "w": 403,
+          "h": 300
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 8,
+          "x": 100,
+          "y": 7503,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 9,
+          "x": 519,
+          "y": 7503,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 10,
+          "x": 937,
+          "y": 7503,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 11,
+          "x": 100,
+          "y": 7801,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 12,
+          "x": 519,
+          "y": 7801,
+          "w": 403,
+          "h": 282
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 13,
+          "x": 937,
+          "y": 7801,
+          "w": 403,
+          "h": 282
+        }
+      ],
+      "clipped": [
+        {
+          "t": "Profile",
+          "sh": 117,
+          "ch": 1,
+          "sw": 223,
+          "cw": 1
+        },
+        {
+          "t": "AI Shorts Factory — YouTube link in, top-3 viral clips out. ",
+          "sh": 124,
+          "ch": 74,
+          "sw": 347,
+          "cw": 347
+        },
+        {
+          "t": "Turn an old Android phone into a free personal cloud - real ",
+          "sh": 124,
+          "ch": 74,
+          "sw": 347,
+          "cw": 347
+        },
+        {
+          "t": "WhatsApp AI Sales Rep — answers leads in seconds, scores the",
+          "sh": 99,
+          "ch": 74,
+          "sw": 347,
+          "cw": 347
+        },
+        {
+          "t": "Turn your Android phone into an authentic Formula 1 steering",
+          "sh": 124,
+          "ch": 74,
+          "sw": 347,
+          "cw": 347
+        },
+        {
+          "t": "Local-first AI worker that researches a niche, builds a sell",
+          "sh": 99,
+          "ch": 74,
+          "sw": 347,
+          "cw": 347
+        },
+        {
+          "t": "Free AI video editor in your browser - Filmora-style timelin",
+          "sh": 99,
+          "ch": 74,
+          "sw": 347,
+          "cw": 347
+        }
+      ],
+      "overlaps": [
+        [
+          "cfnkurties.in",
+          "ClipBlitz",
+          438,
+          26
+        ],
+        [
+          "cfnkurties.in",
+          "MittiCloud",
+          432,
+          20
+        ],
+        [
+          "AeroLink",
+          "MYRAA",
+          535,
+          50
+        ],
+        [
+          "ClipBlitz",
+          "MittiCloud",
+          432,
+          45
+        ]
+      ],
+      "links": {
+        "socials": [
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "GitHub"
+          },
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "agra-aarav15Saved copy: pushed 1 commit "
+          },
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "github.com/agra-aarav15"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/agra-aarav15.github.io",
+            "text": "agra-aarav15.github.io"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/clipblitz-ai-shorts",
+            "text": "clipblitz-ai-shorts"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/mitticloud",
+            "text": "mitticloud"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/Aerolink",
+            "text": "Aerolink"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/leadpilot-whatsapp-ai",
+            "text": "leadpilot-whatsapp-ai"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/MYRAA",
+            "text": "MYRAA"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/portable-ai-coding-env",
+            "text": "portable-ai-coding-env"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/ApexWheel-F1",
+            "text": "ApexWheel-F1"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/unibots",
+            "text": "unibots"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/unibot",
+            "text": "unibot"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/leadforge-ox",
+            "text": "leadforge-ox"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/mittigrid",
+            "text": "mittigrid"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/mittimotion",
+            "text": "mittimotion"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/clipmax",
+            "text": "clipmax"
+          },
+          {
+            "href": "https://github.com/agra-aarav15?tab=repositories",
+            "text": "All repositories on GitHub"
+          },
+          {
+            "href": "mailto:aarya121411@gmail.com",
+            "text": "aarya121411@gmail.com"
+          },
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "GitHub"
+          },
+          {
+            "href": "https://www.linkedin.com/in/aarav-agrawal-86a3553bb/",
+            "text": "LinkedIn"
+          },
+          {
+            "href": "https://www.instagram.com/agrawalaarav_1/",
+            "text": "Instagram"
+          },
+          {
+            "href": "https://x.com/aarav_4261",
+            "text": "X"
+          }
+        ],
+        "allCount": 40
+      },
+      "case": {
+        "found": true,
+        "id": "Aerolink",
+        "tab": "download",
+        "tabs": [
+          "Overview=false",
+          "Downloads=true",
+          "Read me=false"
+        ],
+        "title": "AeroLink"
+      },
+      "downloads": {
+        "count": 1,
+        "rows": [
+          {
+            "label": "Source code (.zip)",
+            "meta": "The master branch, always current",
+            "href": "https://github.com/agra-aarav15/Aerolink/archive/refs/heads/master.zip",
+            "okHref": true
+          }
+        ]
+      },
+      "wording": {
+        "hits": {},
+        "cardEmoji": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResp": [
+        "403 https://api.github.com/users/agra-aarav15",
+        "403 https://api.github.com/users/agra-aarav15/events/public?per_page=12",
+        "403 https://api.github.com/users/agra-aarav15/repos?per_page=100&sort=pushed&direction=desc",
+        "403 https://api.github.com/repos/agra-aarav15/Aerolink/releases/latest"
+      ]
+    },
+    "phone": {
+      "label": "phone",
+      "w": 390,
+      "h": 844,
+      "hScroll": {
+        "docW": 390,
+        "clW": 390,
+        "bodyW": 390,
+        "overflow": 0
+      },
+      "wideEls": [],
+      "images": [],
+      "sections": [
+        {
+          "sid": "top",
+          "name": "hero",
+          "h": 844
+        },
+        {
+          "sid": "profile",
+          "name": "profile",
+          "h": 1774
+        },
+        {
+          "sid": "work",
+          "name": "work",
+          "h": 2824
+        },
+        {
+          "sid": "projects",
+          "name": "projects",
+          "h": 4506
+        },
+        {
+          "sid": "stack",
+          "name": "stack",
+          "h": 774
+        },
+        {
+          "sid": "contact",
+          "name": "contact",
+          "h": 689
+        }
+      ],
+      "black": [
+        {
+          "sel": ".fpanel",
+          "i": 0,
+          "x": 18,
+          "y": 4705,
+          "w": 354,
+          "h": 479
+        },
+        {
+          "sel": ".fpanel",
+          "i": 1,
+          "x": 18,
+          "y": 4713,
+          "w": 354,
+          "h": 477
+        },
+        {
+          "sel": ".fpanel",
+          "i": 2,
+          "x": 18,
+          "y": 4721,
+          "w": 354,
+          "h": 477
+        },
+        {
+          "sel": ".fpanel",
+          "i": 3,
+          "x": 18,
+          "y": 4729,
+          "w": 354,
+          "h": 455
+        },
+        {
+          "sel": ".fpanel",
+          "i": 4,
+          "x": 18,
+          "y": 4921,
+          "w": 354,
+          "h": 455
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 0,
+          "x": 18,
+          "y": 6272,
+          "w": 354,
+          "h": 247
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 1,
+          "x": 18,
+          "y": 6535,
+          "w": 354,
+          "h": 277
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 2,
+          "x": 18,
+          "y": 6828,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 3,
+          "x": 18,
+          "y": 7102,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 4,
+          "x": 18,
+          "y": 7377,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 5,
+          "x": 18,
+          "y": 7651,
+          "w": 354,
+          "h": 277
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 6,
+          "x": 18,
+          "y": 7944,
+          "w": 354,
+          "h": 236
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 7,
+          "x": 18,
+          "y": 8196,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 8,
+          "x": 18,
+          "y": 8470,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 9,
+          "x": 18,
+          "y": 8744,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 10,
+          "x": 18,
+          "y": 9019,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 11,
+          "x": 18,
+          "y": 9293,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 12,
+          "x": 18,
+          "y": 9567,
+          "w": 354,
+          "h": 258
+        },
+        {
+          "sel": ".repo:not(.repo--sk)",
+          "i": 13,
+          "x": 18,
+          "y": 9842,
+          "w": 354,
+          "h": 258
+        }
+      ],
+      "clipped": [
+        {
+          "t": "Profile",
+          "sh": 49,
+          "ch": 1,
+          "sw": 94,
+          "cw": 1
+        },
+        {
+          "t": "Full visual and infrastructure overhaul for a production e-c",
+          "sh": 122,
+          "ch": 73,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Open-source range-extender firmware written in C on ESP-IDF.",
+          "sh": 97,
+          "ch": 73,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "A self-hosted clipping studio. Give it a podcast, interview ",
+          "sh": 122,
+          "ch": 73,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "A desktop companion who listens, remembers and speaks, and w",
+          "sh": 122,
+          "ch": 73,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Turns an old Android phone into a personal cloud with photo ",
+          "sh": 122,
+          "ch": 73,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "AI Shorts Factory — YouTube link in, top-3 viral clips out. ",
+          "sh": 124,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Turn an old Android phone into a free personal cloud - real ",
+          "sh": 124,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "WhatsApp AI Sales Rep — answers leads in seconds, scores the",
+          "sh": 124,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Turn your Android phone into an authentic Formula 1 steering",
+          "sh": 124,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Local-first AI worker that researches a niche, builds a sell",
+          "sh": 99,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Every device you own, one brain - pool the CPUs of all devic",
+          "sh": 99,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        },
+        {
+          "t": "Free AI video editor in your browser - Filmora-style timelin",
+          "sh": 99,
+          "ch": 74,
+          "sw": 314,
+          "cw": 314
+        }
+      ],
+      "overlaps": [
+        [
+          "cfnkurties.in",
+          "AeroLink",
+          314,
+          26
+        ],
+        [
+          "cfnkurties.in",
+          "ClipBlitz",
+          314,
+          18
+        ],
+        [
+          "cfnkurties.in",
+          "MYRAA",
+          314,
+          10
+        ],
+        [
+          "AeroLink",
+          "ClipBlitz",
+          314,
+          25
+        ],
+        [
+          "AeroLink",
+          "MYRAA",
+          314,
+          17
+        ],
+        [
+          "ClipBlitz",
+          "MYRAA",
+          314,
+          25
+        ]
+      ],
+      "links": {
+        "socials": [
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "GitHub"
+          },
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "agra-aarav15Saved copy: pushed 1 commit "
+          },
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "github.com/agra-aarav15"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/agra-aarav15.github.io",
+            "text": "agra-aarav15.github.io"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/clipblitz-ai-shorts",
+            "text": "clipblitz-ai-shorts"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/mitticloud",
+            "text": "mitticloud"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/Aerolink",
+            "text": "Aerolink"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/leadpilot-whatsapp-ai",
+            "text": "leadpilot-whatsapp-ai"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/MYRAA",
+            "text": "MYRAA"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/portable-ai-coding-env",
+            "text": "portable-ai-coding-env"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/ApexWheel-F1",
+            "text": "ApexWheel-F1"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/unibots",
+            "text": "unibots"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/unibot",
+            "text": "unibot"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/leadforge-ox",
+            "text": "leadforge-ox"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/mittigrid",
+            "text": "mittigrid"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/mittimotion",
+            "text": "mittimotion"
+          },
+          {
+            "href": "https://github.com/agra-aarav15/clipmax",
+            "text": "clipmax"
+          },
+          {
+            "href": "https://github.com/agra-aarav15?tab=repositories",
+            "text": "All repositories on GitHub"
+          },
+          {
+            "href": "mailto:aarya121411@gmail.com",
+            "text": "aarya121411@gmail.com"
+          },
+          {
+            "href": "https://github.com/agra-aarav15",
+            "text": "GitHub"
+          },
+          {
+            "href": "https://www.linkedin.com/in/aarav-agrawal-86a3553bb/",
+            "text": "LinkedIn"
+          },
+          {
+            "href": "https://www.instagram.com/agrawalaarav_1/",
+            "text": "Instagram"
+          },
+          {
+            "href": "https://x.com/aarav_4261",
+            "text": "X"
+          }
+        ],
+        "allCount": 40
+      },
+      "case": {
+        "found": true,
+        "id": "Aerolink",
+        "tab": "download",
+        "tabs": [
+          "Overview=false",
+          "Downloads=true",
+          "Read me=false"
+        ],
+        "title": "AeroLink"
+      },
+      "downloads": {
+        "count": 1,
+        "rows": [
+          {
+            "label": "Source code (.zip)",
+            "meta": "The master branch, always current",
+            "href": "https://github.com/agra-aarav15/Aerolink/archive/refs/heads/master.zip",
+            "okHref": true
+          }
+        ]
+      },
+      "wording": {
+        "hits": {},
+        "cardEmoji": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResp": [
+        "403 https://api.github.com/users/agra-aarav15/events/public?per_page=12",
+        "403 https://api.github.com/users/agra-aarav15",
+        "403 https://api.github.com/users/agra-aarav15/repos?per_page=100&sort=pushed&direction=desc",
+        "403 https://api.github.com/repos/agra-aarav15/Aerolink/releases/latest"
+      ]
+    }
+  }
+}
