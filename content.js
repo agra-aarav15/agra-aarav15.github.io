@@ -20,6 +20,7 @@ window.PORTFOLIO_CONTENT = {
       GitHub: 'https://github.com/agra-aarav15',
       LinkedIn: 'https://www.linkedin.com/in/aarav-agrawal-86a3553bb/',
       Instagram: 'https://www.instagram.com/agrawalaarav_1/',
+      Telegram: 'https://t.me/agawalaarav_1',
       X: 'https://x.com/aarav_4261'
     }
   },

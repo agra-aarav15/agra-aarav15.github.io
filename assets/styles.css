@@ -187,6 +187,9 @@ main{position:relative;z-index:1}
 .i-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
 :root[data-theme="light"] .i-sun{opacity:0;transform:rotate(90deg) scale(.4)}
 :root[data-theme="light"] .i-moon{opacity:1;transform:none}
+.i-sound-off{opacity:0;transform:scale(.6)}
+#soundBtn[aria-pressed="false"] .i-sound-on{opacity:0;transform:scale(.6)}
+#soundBtn[aria-pressed="false"] .i-sound-off{opacity:1;transform:none}
 .nav__burger{display:none}
 .nav__burger i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .55s var(--ease)}
 .nav__burger i:nth-child(1){top:16px}

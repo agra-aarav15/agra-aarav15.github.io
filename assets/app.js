@@ -57,6 +57,7 @@ const ICON = {
   box:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>',
   mail:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>',
   sun:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M19.2 12h2.2M12 19.2v2.2M2.6 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.6a9.5 9.5 0 0 1 0 12.8"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>'
 };
 
@@ -845,25 +846,89 @@ async function refreshProfile(){
   } catch {}
 }
 
-/* A single repo's release, checked lazily from the case-study modal. */
-async function fetchRelease(repo){
+/* A single repo's release, checked lazily from the case-study modal.
+   404s (no release published) are negatively cached for 24h in memory and
+   localStorage so repeat opens never keep burning GitHub's hourly limit. */
+const REL_HIT_TTL = 600000;
+const REL_MISS_TTL = 86400000;
+const releaseMemo = new Map();
+const releaseInFlight = new Map();
+
+function readRelCache(repo){
   const key = `gh-rel:${repo}`;
-  try { const c = JSON.parse(store.get(key) || 'null'); if (c && Date.now() - c.t < 600000) return c.rel; } catch {}
-  try {
-    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
-    const res = await fetch(`https://api.github.com/repos/${CONFIG.user}/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, signal: ctl.signal });
-    clearTimeout(to);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const j = await res.json();
-    const rel = { tag: j.tag_name, published_at: j.published_at, assets: (j.assets || []).map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })) };
-    store.set(key, JSON.stringify({ t: Date.now(), rel }));
-    return rel;
-  } catch {
-    /* A failed check (offline, or GitHub's hourly limit) must not wipe the
-       release we already know about — fall back to the synced snapshot. */
-    const snap = (DATA.repos || []).find(r => r.name === repo);
-    return (snap && snap.release) || null;
+  const mem = releaseMemo.get(repo);
+  if (mem && typeof mem.t === 'number'){
+    const ttl = (mem.miss || mem.rel === null) ? REL_MISS_TTL : REL_HIT_TTL;
+    if (Date.now() - mem.t < ttl) return mem;
+    releaseMemo.delete(repo);
   }
+  try {
+    const c = JSON.parse(store.get(key) || 'null');
+    if (c && typeof c.t === 'number'){
+      const miss = !!(c.miss || c.rel === null);
+      if (Date.now() - c.t < (miss ? REL_MISS_TTL : REL_HIT_TTL)){
+        const entry = { t: c.t, rel: c.rel || null, miss };
+        releaseMemo.set(repo, entry);
+        return entry;
+      }
+    }
+  } catch {}
+  return null;
+}
+
+function writeRelCache(repo, rel, miss){
+  const entry = { t: Date.now(), rel: rel || null, miss: !!miss };
+  releaseMemo.set(repo, entry);
+  store.set(`gh-rel:${repo}`, JSON.stringify(entry));
+}
+
+async function fetchRelease(repo){
+  const snap = (DATA.repos || []).find(r => r.name === repo);
+  const snapRel = (snap && snap.release) || null;
+  if (PREVIEW) return snapRel;
+  const cached = readRelCache(repo);
+  if (cached) return cached.miss ? snapRel : cached.rel;
+  if (Date.now() < rateBlockedUntil) return snapRel;
+  if (releaseInFlight.has(repo)) return releaseInFlight.get(repo);
+
+  const req = (async () => {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const res = await fetch(`https://api.github.com/repos/${CONFIG.user}/${repo}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: ctl.signal
+      });
+      if (res.status === 404){
+        writeRelCache(repo, null, true);
+        return snapRel;
+      }
+      if ((res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0'){
+        rateBlockedUntil = Math.max(rateBlockedUntil, (+res.headers.get('x-ratelimit-reset') || 0) * 1000 || Date.now() + 900000);
+        updateSync({ source: 'rate' });
+        scheduleRateRetry();
+        return snapRel;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      const rel = {
+        tag: j.tag_name,
+        published_at: j.published_at,
+        assets: (j.assets || []).map(a => ({ name: a.name, size: a.size, url: a.browser_download_url }))
+      };
+      writeRelCache(repo, rel, false);
+      return rel;
+    } catch {
+      /* A failed check (offline, or GitHub's hourly limit) must not wipe the
+         release we already know about — fall back to the synced snapshot. */
+      return snapRel;
+    } finally {
+      clearTimeout(to);
+      releaseInFlight.delete(repo);
+    }
+  })();
+
+  releaseInFlight.set(repo, req);
+  return req;
 }
 
 /* A README that was not in the snapshot gets read from raw GitHub. */
@@ -1143,6 +1208,7 @@ function openCase(id, tab){
   renderCases();
   modalEl.classList.add('is-open'); modalEl.setAttribute('aria-hidden', 'false');
   root.classList.add('is-lock');
+  playSound('open');
   const x = $('.modal__x', modalEl); if (x) x.focus({ preventScroll: true });
   /* re-check this project's live status when its case study is opened */
   pingOne(id);
@@ -1169,6 +1235,7 @@ function closeCase(){
   openCaseId = null;
   modalEl.classList.remove('is-open'); modalEl.setAttribute('aria-hidden', 'true');
   root.classList.remove('is-lock');
+  playSound('close');
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   lastFocus = null;
 }
@@ -1210,6 +1277,7 @@ function themeInit(){
   if (!btn) return;
   btn.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    playSound(next === 'light' ? 'themeLight' : 'themeDark');
     if (!document.startViewTransition || reduced || MOBILE){ applyTheme(next); return; }
     const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -1646,7 +1714,194 @@ function toast(msg){
   el.innerHTML = `${ICON.check}<span>${esc(msg)}</span>`;
   box.appendChild(el);
   requestAnimationFrame(() => el.classList.add('in'));
+  if (audioCtx && audioCtx.state === 'running') playSound('toast');
   setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 480); }, 2400);
+}
+
+/* =====================================================================
+   SOUND — subtle Web Audio UI feedback, unlocked and heard on first click
+   ===================================================================== */
+let audioCtx = null, audioUnlocked = false, noiseBuf = null;
+let soundMuted = store.get('sound') === 'off', lastTapAt = 0, firstTapDone = false;
+
+function ensureAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx){
+    try { audioCtx = new AC(); } catch { return null; }
+  }
+  if (audioCtx.state === 'suspended'){
+    try { audioCtx.resume().catch(() => {}); } catch {}
+  }
+  if (!audioUnlocked && audioCtx){
+    try {
+      const buf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      audioUnlocked = true;
+    } catch {}
+  }
+  return audioCtx;
+}
+
+function getNoiseBuf(ctx){
+  if (noiseBuf && noiseBuf.sampleRate === ctx.sampleRate) return noiseBuf;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * 0.04));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  noiseBuf = buf;
+  return buf;
+}
+
+function tone(ctx, { type = 'sine', f0 = 520, f1 = 300, dur = 0.055, gain = 0.1, delay = 0 }){
+  const t0 = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, t0);
+  if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(gain, t0 + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g);
+  g.connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + dur + 0.02);
+}
+
+function noiseClick(ctx, { freq = 1800, q = 2.4, dur = 0.022, gain = 0.075, delay = 0 }){
+  const t0 = ctx.currentTime + delay;
+  const src = ctx.createBufferSource();
+  src.buffer = getNoiseBuf(ctx);
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(freq, t0);
+  bp.Q.setValueAtTime(q, t0);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(gain, t0 + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(bp);
+  bp.connect(g);
+  g.connect(ctx.destination);
+  src.start(t0);
+  src.stop(t0 + dur + 0.01);
+}
+
+function synthSound(ctx, kind){
+  if (kind === 'primary'){
+    noiseClick(ctx, { freq: 1350, q: 2.2, dur: 0.026, gain: 0.08 });
+    tone(ctx, { type: 'sine', f0: 460, f1: 240, dur: 0.075, gain: 0.12 });
+    tone(ctx, { type: 'triangle', f0: 920, f1: 520, dur: 0.04, gain: 0.035 });
+  } else if (kind === 'soft'){
+    tone(ctx, { type: 'sine', f0: 580, f1: 390, dur: 0.048, gain: 0.08 });
+  } else if (kind === 'themeLight'){
+    tone(ctx, { type: 'sine', f0: 523.25, f1: 523.25, dur: 0.08, gain: 0.08 });
+    tone(ctx, { type: 'sine', f0: 783.99, f1: 783.99, dur: 0.12, gain: 0.09, delay: 0.045 });
+  } else if (kind === 'themeDark'){
+    tone(ctx, { type: 'sine', f0: 659.25, f1: 659.25, dur: 0.08, gain: 0.08 });
+    tone(ctx, { type: 'sine', f0: 440, f1: 440, dur: 0.12, gain: 0.09, delay: 0.045 });
+  } else if (kind === 'open'){
+    noiseClick(ctx, { freq: 2100, q: 2.6, dur: 0.02, gain: 0.05 });
+    tone(ctx, { type: 'sine', f0: 440, f1: 660, dur: 0.095, gain: 0.09 });
+    tone(ctx, { type: 'triangle', f0: 880, f1: 1046.5, dur: 0.06, gain: 0.035, delay: 0.03 });
+  } else if (kind === 'close'){
+    tone(ctx, { type: 'sine', f0: 560, f1: 360, dur: 0.075, gain: 0.085 });
+  } else if (kind === 'toast'){
+    tone(ctx, { type: 'sine', f0: 659.25, f1: 659.25, dur: 0.06, gain: 0.075 });
+    tone(ctx, { type: 'sine', f0: 880, f1: 880, dur: 0.09, gain: 0.085, delay: 0.055 });
+  } else if (kind === 'hover'){
+    tone(ctx, { type: 'sine', f0: 1180, f1: 960, dur: 0.022, gain: 0.028 });
+  } else {
+    noiseClick(ctx, { freq: 1900, q: 2.4, dur: 0.02, gain: 0.07 });
+    tone(ctx, { type: 'sine', f0: 640, f1: 340, dur: 0.055, gain: 0.1 });
+  }
+}
+
+function playSound(kind = 'tap', force = false){
+  if (soundMuted && !force) return false;
+  const ctx = ensureAudio();
+  if (!ctx) return false;
+  const fire = () => {
+    if (soundMuted && !force) return;
+    try { synthSound(ctx, kind); } catch {}
+  };
+  if (ctx.state === 'running'){
+    fire();
+    return true;
+  }
+  try {
+    ctx.resume().then(() => {
+      if (ctx.state === 'running') fire();
+    }).catch(() => {});
+  } catch {}
+  return true;
+}
+
+function syncSoundBtn(){
+  const btn = $('#soundBtn'); if (!btn) return;
+  const on = !soundMuted;
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.setAttribute('aria-label', on ? 'Mute sound' : 'Turn sound on');
+  btn.title = on ? 'Sound on' : 'Sound off';
+}
+
+function soundInit(){
+  syncSoundBtn();
+  const btn = $('#soundBtn');
+  if (btn) btn.addEventListener('click', () => {
+    soundMuted = !soundMuted;
+    store.set('sound', soundMuted ? 'off' : 'on');
+    syncSoundBtn();
+    if (!soundMuted) playSound('toast', true);
+  });
+
+  const INTERACTIVE = 'a,button,[role="tab"],[role="button"],.fshot,.repo__case,.chip,.social';
+  const DEDICATED = '#soundBtn,#themeBtn,[data-case],#paletteBtn';
+
+  const onGesture = (target, fromPointer) => {
+    const isInteractive = target && target.closest && target.closest(INTERACTIVE);
+    const isDedicated = target && target.closest && target.closest(DEDICATED);
+    const now = performance.now();
+    if (isDedicated){
+      ensureAudio();
+      firstTapDone = true;
+      lastTapAt = now;
+      return;
+    }
+    if (!fromPointer && now - lastTapAt < 260) return;
+    if (isInteractive){
+      const primary = !!target.closest('.btn--solid,.social,.case__tab');
+      playSound(primary ? 'primary' : 'tap');
+      firstTapDone = true;
+      lastTapAt = now;
+    } else if (!firstTapDone){
+      playSound('soft');
+      firstTapDone = true;
+      lastTapAt = now;
+    }
+  };
+
+  document.addEventListener('pointerdown', e => {
+    if (e.button != null && e.button !== 0 && e.pointerType === 'mouse') return;
+    onGesture(e.target, true);
+  }, { capture: true, passive: true });
+  document.addEventListener('click', e => onGesture(e.target, false), { capture: true, passive: true });
+  document.addEventListener('keydown', () => { ensureAudio(); }, { capture: true, passive: true });
+
+  if (finePointer){
+    let lastHover = null;
+    document.addEventListener('pointerover', e => {
+      if (soundMuted || !audioCtx || audioCtx.state !== 'running') return;
+      const el = e.target && e.target.closest && e.target.closest('a,button,[role="tab"],.chip,.fshot,.social');
+      if (!el || el === lastHover) return;
+      lastHover = el;
+      playSound('hover');
+    }, { passive: true });
+  }
 }
 async function copyText(text){
   try { await navigator.clipboard.writeText(text); return true; }
@@ -1681,6 +1936,7 @@ function paletteItems(){
   Object.entries(links).forEach(([name, url]) => items.push({ kind:'Link', icon:ICON.arrow, title:name, sub:String(url).replace(/^https?:\/\//, ''), run:() => window.open(url, '_blank', 'noopener') }));
   items.push({ kind:'Action', icon:ICON.mail, title:'Copy email', sub:(C.person && C.person.email) || '', run:() => copyText((C.person && C.person.email) || '').then(ok => toast(ok ? 'Email copied to clipboard' : 'Copy failed')) });
   items.push({ kind:'Action', icon:ICON.sun, title:'Toggle theme', sub:'Switch between black and white', run:() => { const b = $('#themeBtn'); if (b) b.click(); } });
+  items.push({ kind:'Action', icon:ICON.sound, title:'Toggle sound', sub:'Turn interface sound on or off', run:() => { const b = $('#soundBtn'); if (b) b.click(); } });
   items.push({ kind:'Action', icon:ICON.refresh, title:'Refresh GitHub data', sub:'Force a fresh pull from the API', run:() => { const b = $('#refresh'); if (b) b.click(); } });
   items.push({ kind:'Action', icon:ICON.check, title:'Back to top', sub:'Return to the hero', run:() => { location.hash = '#top'; } });
   return items;
@@ -1704,14 +1960,17 @@ function renderPalette(){
 function openPalette(){
   paletteOpen = true;
   paletteEl.classList.add('is-open'); paletteEl.setAttribute('aria-hidden', 'false');
+  playSound('open');
   paletteInput.value = ''; paletteSel = 0;
   PALETTE_ITEMS = paletteItems();
   renderPalette();
   setTimeout(() => paletteInput.focus(), 60);
 }
 function closePalette(){
+  if (!paletteOpen) return;
   paletteOpen = false;
   paletteEl.classList.remove('is-open'); paletteEl.setAttribute('aria-hidden', 'true');
+  playSound('close');
 }
 function paletteRun(i){
   const it = paletteResults[i]; if (!it) return;
@@ -1792,11 +2051,9 @@ function boot(){
       GitHub: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
       Instagram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>',
       X: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
-      Telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
-      'Telegram (call)': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+      Telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'
     };
     const links = { ...C.person.links };
-    if (C.person.phone) links['Telegram (call)'] = 'tel:' + String(C.person.phone).replace(/[^\d+]/g, '');
     socials.innerHTML = Object.entries(links).map(([name, url]) => {
       const key = String(name).toLowerCase();
       return `<a class="social" data-kind="${esc(key)}" href="${esc(/^(tel|mailto):/.test(url) ? url : safe(url))}"${/^(tel|mailto):/.test(url) ? '' : ' target="_blank" rel="noopener"'} data-magnet>${GLYPH[name] || ICON.arrow}<span>${esc(name)}</span></a>`;
@@ -1812,6 +2069,7 @@ function boot(){
   render({ repos, source: DATA.generatedAt ? 'data' : 'loading', at: DATA.generatedAt ? Date.parse(DATA.generatedAt) : null });
 
   themeInit(); readDot();
+  soundInit();
   revealInit();
   scrollInit();
   menuInit();
